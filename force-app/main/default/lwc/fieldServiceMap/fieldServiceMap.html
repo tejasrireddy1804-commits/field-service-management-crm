@@ -1,0 +1,42 @@
+<template>
+    <lightning-card title="Field service map" icon-name="standard:location">
+        <lightning-button
+            slot="actions"
+            label="Refresh"
+            icon-name="utility:refresh"
+            onclick={handleRefresh}>
+        </lightning-button>
+
+        <div class="slds-p-horizontal_medium slds-is-relative">
+            <lightning-radio-group
+                name="filter"
+                label="Show"
+                options={filterOptions}
+                value={filter}
+                type="button"
+                onchange={handleFilterChange}>
+            </lightning-radio-group>
+
+            <p class="slds-m-vertical_small">
+                Technicians: {technicianCount} | Open jobs: {jobCount}
+            </p>
+
+            <template lwc:if={isLoading}>
+                <lightning-spinner alternative-text="Loading map" size="medium"></lightning-spinner>
+            </template>
+
+            <template lwc:if={errorMessage}>
+                <p class="slds-text-color_error">{errorMessage}</p>
+            </template>
+            <template lwc:elseif={hasMarkers}>
+                <lightning-map
+                    map-markers={mapMarkers}
+                    list-view="visible">
+                </lightning-map>
+            </template>
+            <template lwc:else>
+                <p>No markers to show for this filter.</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

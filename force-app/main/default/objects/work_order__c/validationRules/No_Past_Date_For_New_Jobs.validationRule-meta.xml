@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>No_Past_Date_For_New_Jobs</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND (
+  ISNEW (),
+  DATEVALUE (Scheduled_Date__c) &lt; TODAY (),
+  NOT (
+    OR (ISPICKVAL (Status__c, &quot;Completed&quot;), ISPICKVAL (Status__c, &quot;Cancelled&quot;))
+  )
+)</errorConditionFormula>
+    <errorMessage>Scheduled Date cannot be in the past for an open job</errorMessage>
+</ValidationRule>

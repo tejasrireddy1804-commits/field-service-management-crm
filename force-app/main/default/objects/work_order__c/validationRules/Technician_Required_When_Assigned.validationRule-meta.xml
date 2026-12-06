@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Technician_Required_When_Assigned</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND (
+  OR (
+    ISPICKVAL (Status__c, &quot;Assigned&quot;),
+    ISPICKVAL (Status__c, &quot;In Progress&quot;),
+    ISPICKVAL (Status__c, &quot;Completed&quot;)
+  ),
+  ISBLANK (Technician__c)
+)</errorConditionFormula>
+    <errorMessage>Technician is Required When Assigned</errorMessage>
+</ValidationRule>
